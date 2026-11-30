@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact · PlateFirst</title>
+<meta name="description" content="Send PlateFirst a question, feedback, or a refund or privacy request.">
+<link rel="canonical" href="https://platefirst.ca/contact.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="site"><div class="wrap"><a class="logo" href="./">PlateFirst</a><nav aria-label="Main"><a href="guides.html">Guides</a><a href="faq.html">FAQ</a><a href="about.html">About</a><a href="contact.html" aria-current=page>Contact</a><a class="go" href="./?start=1">Start free</a></nav></div></header>
+<section class="ph"><div class="wrap"><h1>Contact us</h1><p>Questions, feedback, refunds or privacy requests. We'll reply by email.</p></div></section>
+<main><div class="wrap">
+<div class="prose">
+<div class="callout warn"><strong>Need help now?</strong>PlateFirst can't give medical advice. In a crisis, call or text 9-8-8, any time. In an emergency, call 911.</div>
+<form class="contact" id="contact" novalidate>
+ <label>Your name (optional)<input name="name" maxlength="100" autocomplete="name"></label>
+ <label>Email<input name="email" type="email" required maxlength="200" autocomplete="email"></label>
+ <label>What is it about?<select name="topic" required>
+  <option value="question">A question</option><option value="report">My report</option><option value="refund">A refund</option>
+  <option value="privacy">Privacy or deleting my data</option><option value="feedback">Feedback or an idea</option><option value="other">Something else</option></select></label>
+ <label>Message<textarea name="message" required minlength="5" maxlength="4000"></textarea></label>
+ <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+ <div><button class="btn" type="submit" id="send">Send message</button> <span class="msg" id="msg" role="status"></span></div>
+ <p class="small">Please don't include your private report link or detailed health information. To delete your report straight away, use the Delete button inside it. See the <a href="privacy.html">privacy policy</a>.</p>
+</form>
+</div>
+<script>
+{
+const URL_='https://swnziwtxepkxxcezvpcc.supabase.co/rest/v1/messages',KEY='sb_publishable_mQUqvqgDIEO902YGce848g_XReoH13k';
+const f=document.getElementById('contact'),msg=document.getElementById('msg'),btn=document.getElementById('send');
+f.addEventListener('submit',async e=>{
+  e.preventDefault();msg.className='msg';
+  const d=Object.fromEntries(new FormData(f));
+  if(d.website){msg.textContent='Thanks.';return}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email||'')){msg.className='msg bad';msg.textContent='Please enter a valid email.';return}
+  if((d.message||'').trim().length<5){msg.className='msg bad';msg.textContent='Please write a short message.';return}
+  btn.disabled=true;msg.textContent='Sending…';
+  try{
+    const r=await fetch(URL_,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json',Prefer:'return=minimal'},
+      body:JSON.stringify({name:(d.name||'').trim()||null,email:d.email.trim(),topic:d.topic,message:d.message.trim()})});
+    if(!r.ok)throw 0;
+    f.reset();msg.className='msg ok';msg.textContent='Thanks, your message was sent. We will reply by email.';
+  }catch(_){msg.className='msg bad';msg.textContent='Sorry, that did not send. Please try again in a moment.'}
+  btn.disabled=false;
+});
+}
+</script>
+</div></main>
+<footer><div class="wrap">
+<nav aria-label="Footer"><a href="./">Home</a><a href="guides.html">Guides</a><a href="faq.html">FAQ</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="refund.html">Refunds</a></nav>
+<p>PlateFirst is an educational tool and does not provide medical advice, diagnosis or treatment. In a crisis, call or text 9-8-8 (Canada). In an emergency, call 911.</p>
+</div></footer>
+</body>
+</html>

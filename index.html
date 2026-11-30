@@ -23,7 +23,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 h1,h2,h3,.lab{font-family:Archivo,Inter,sans-serif}
 a{color:var(--ok)}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
-.top{background:var(--field);color:#fff;padding:clamp(28px,5vw,64px) 0 clamp(28px,4vw,48px)}
+.top{background:var(--field);color:#fff;padding:clamp(20px,4vw,48px) 0 clamp(28px,4vw,48px)}
+.site{background:var(--field);color:#fff;border-bottom:1px solid rgba(255,255,255,.18)}.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;min-height:64px;padding-block:10px}
+.logo{font:900 22px Archivo,sans-serif;color:#fff;text-decoration:none}.site nav{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center}.site nav a{color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:8px 0;opacity:.9}.site nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}.site nav a.go{background:#fff;color:#1f4fd8;padding:8px 14px;border-radius:8px;opacity:1;text-decoration:none}
 .brand{margin:0 0 22px;font:900 22px Archivo,sans-serif;letter-spacing:-.01em}.brand span{display:block;font:500 15px Inter,sans-serif;opacity:.85;margin-top:2px}
 .top h1{margin:0;font-size:clamp(32px,5.2vw,52px);line-height:1.05;font-weight:900;text-wrap:balance;max-width:19ch}
 .top p.lede{margin:14px 0 0;max-width:60ch;font-size:17px;opacity:.92}
@@ -137,11 +139,12 @@ body[data-mode=landing] #appband{display:none}
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body data-mode="landing">
+<header class="site noprint"><div class="wrap"><a class="logo" href="./">PlateFirst</a><nav aria-label="Main"><a href="guides.html">Guides</a><a href="faq.html">FAQ</a><a href="about.html">About</a><a href="contact.html">Contact</a><a class="go" href="./?start=1" data-start>Start free</a></nav></div></header>
 <div class="resume noprint" id="resume" hidden><div class="wrap">You have a saved report on this device. <a href="#" id="resumelink">Open it</a></div></div>
 
 <header class="top mk">
  <div class="wrap">
-  <p class="brand">PlateFirst<span>Food first. Then only the supplements worth taking.</span></p>
+  <p class="brand"><span style="margin:0;font:600 16px Inter,sans-serif;opacity:.9">Food first. Then only the supplements worth taking.</span></p>
   <h1>Know which supplements are worth it for how you move and think.</h1>
   <p class="lede">Seven questions. A free preview of your top focus areas. Then a full report graded by the strength of the research, with the foods, weekly activity plan and daily schedule that make them work, screened against your medicines and conditions.</p>
   <div class="cta"><button class="btn big" data-start>Start free: answer 7 questions</button><a class="btn big ghost" href="#sample">See a sample report</a></div>
@@ -299,7 +302,7 @@ body[data-mode=landing] #appband{display:none}
 
 <footer><div class="wrap">
  <p>PlateFirst is an educational tool and does not provide medical advice, diagnosis or treatment. If you are in crisis, call or text 9-8-8 (Canada) or your local emergency number.</p>
- <p><a href="privacy.html">Privacy policy</a> · <a href="refund.html">Refund policy</a></p>
+ <p><a href="guides.html">Guides</a> · <a href="faq.html">FAQ</a> · <a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy policy</a> · <a href="refund.html">Refund policy</a></p>
 </div></footer>
 
 <script>
@@ -499,6 +502,7 @@ async function load(sessionId,cancelled){
 }
 const q=new URLSearchParams(location.search);
 if(q.get('r')&&q.get('k')){cur={id:q.get('r'),token:q.get('k')};load(q.get('session_id'),q.get('cancelled'))}
+else if(q.get('start')){history.replaceState(null,'',SITE);A=fresh();step=0;mode='create';go('app');quiz()}
 else{const s=ls.get('sc_report');if(s&&s.id)document.getElementById('resume').hidden=false}
 }
 </script>
